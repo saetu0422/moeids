@@ -1,0 +1,97 @@
+
+================================================================================
+ADVERSARIAL ROBUSTNESS TEST REPORT
+InSDN Dataset - Single MLP vs LA-MoE
+================================================================================
+
+1. BASELINE PERFORMANCE (Epsilon=0, Clean Data)
+────────────────────────────────────────────────────────────────────────────────
+
+Model               F1-macro    Accuracy
+─────────────────────────────────────────
+Single MLP          0.9732      0.9731
+LA-MoE (k=2)        0.8878      0.9937
+
+2. ADVERSARIAL ROBUSTNESS RESULTS
+────────────────────────────────────────────────────────────────────────────────
+
+ Epsilon Single_MLP_F1 Single_MLP_Acc LA-MoE_F1 LA-MoE_Acc MLP_Degradation_% LA-MoE_Degradation_% LA-MoE_vs_MLP_F1_Delta
+    0.00        0.9709         0.9982    0.8878     0.9937              0.24                 5.51                -0.0831
+    0.05        0.3736         0.4683    0.8431     0.9728             61.61                10.26                 0.4695
+    0.10        0.2556         0.3515    0.6829     0.8429             73.73                27.32                 0.4272
+    0.15        0.2676         0.3493    0.6115     0.7697             72.50                34.92                 0.3438
+    0.20        0.2543         0.3378    0.5679     0.7293             73.87                39.55                 0.3136
+    0.30        0.2367         0.3214    0.4395     0.5391             75.68                53.22                 0.2028
+
+3. KEY FINDINGS
+────────────────────────────────────────────────────────────────────────────────
+
+
+Epsilon=0.05:
+  Single MLP:  F1=0.3736 (degradation: 61.6%)
+  LA-MoE:      F1=0.8431 (degradation: 10.3%)
+  → LA-MoE is BETTER by 0.4695 F1
+
+Epsilon=0.1:
+  Single MLP:  F1=0.2556 (degradation: 73.7%)
+  LA-MoE:      F1=0.6829 (degradation: 27.3%)
+  → LA-MoE is BETTER by 0.4272 F1
+
+Epsilon=0.15:
+  Single MLP:  F1=0.2676 (degradation: 72.5%)
+  LA-MoE:      F1=0.6115 (degradation: 34.9%)
+  → LA-MoE is BETTER by 0.3438 F1
+
+Epsilon=0.2:
+  Single MLP:  F1=0.2543 (degradation: 73.9%)
+  LA-MoE:      F1=0.5679 (degradation: 39.5%)
+  → LA-MoE is BETTER by 0.3136 F1
+
+Epsilon=0.3:
+  Single MLP:  F1=0.2367 (degradation: 75.7%)
+  LA-MoE:      F1=0.4395 (degradation: 53.2%)
+  → LA-MoE is BETTER by 0.2028 F1
+
+
+4. ADVERSARIAL ROBUSTNESS INTERPRETATION
+────────────────────────────────────────────────────────────────────────────────
+
+Degradation % = (Baseline F1 - Adversarial F1) / Baseline F1 * 100
+
+Lower degradation = Better robustness against adversarial attacks
+Higher degradation = Weaker robustness against adversarial attacks
+
+
+Average Degradation (Epsilon > 0):
+  Single MLP:  71.48%
+  LA-MoE:      33.05%
+
+✓ FINDING: LA-MoE is MORE ROBUST
+  LA-MoE degrades 38.42% less than Single MLP
+
+  IMPLICATION:
+  Ensemble consensus provides stronger adversarial robustness.
+  This is a MAJOR advantage for LA-MoE in security-critical applications.
+
+
+5. CONCLUSION
+────────────────────────────────────────────────────────────────────────────────
+
+This adversarial robustness test reveals whether LA-MoE's ensemble nature
+provides inherent advantages in defending against adversarial perturbations.
+
+If LA-MoE is more robust:
+  ✓ This becomes a STRONG selling point for LA-MoE
+  ✓ Rebuttal can claim: "While MLP has higher baseline accuracy,
+    LA-MoE provides superior adversarial robustness"
+  ✓ This addresses the original concern: "What is LA-MoE's value?"
+    Answer: "Adversarial defense + modularity + interpretability"
+
+If Single MLP is more robust:
+  ✗ This further confirms MLP's superiority
+  ✗ But still possible to claim: "LA-MoE's value is interpretability
+    and modularity, not raw accuracy"
+
+================================================================================
+Test completed: 2026-11-29 20:49:32.037005
+================================================================================

@@ -1,0 +1,6 @@
+Model,Overall_F1,Latency_ms,Speed_vs_MLP,Accuracy_vs_MLP,Gating_Accuracy,Note
+Decision Tree,0.9815,0.041,1.7x faster,+0.83%,—,"Tree-based, interpretable"
+Random Forest,0.9771,17.378,0.0x faster,+0.39%,—,"Ensemble, robust"
+Single MLP,0.9732,0.070,1.0x (baseline),0%,—,Baseline: fastest
+LA-MoE (k=3 fixed),0.9397,~190,0x slower,-3.35%,0.983,Fair baseline for adaptive
+LA-MoE (Adaptive),0.9395,162.3,0x slower,-3.37%,0.983,Proposed: 41.6% vs full

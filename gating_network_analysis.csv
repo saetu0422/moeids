@@ -1,0 +1,6 @@
+Class,Gating_Accuracy,Support,Correctly_Selected,Total
+DDoS,0.9998,36583,36575,36583
+DoS,0.9408,16085,15132,16085
+Normal,0.9853,20527,20225,20527
+Other-Attack,0.2533,533,135,533
+Probe,0.9978,29439,29375,29439
