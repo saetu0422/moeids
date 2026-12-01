@@ -1,0 +1,21 @@
+Model,Class,Precision,Recall,F1,Support,Latency_ms
+Decision Tree,DDoS,0.9999,0.9999,0.9999,36583,0.041
+Decision Tree,DoS,0.9989,0.9992,0.9991,16085,0.041
+Decision Tree,Normal,0.9998,0.9994,0.9996,20527,0.041
+Decision Tree,Other-Attack,0.9474,0.878,0.9114,533,0.041
+Decision Tree,Probe,0.9973,0.9988,0.9981,29439,0.041
+Random Forest,DDoS,1.0,0.9999,1.0,36583,17.378
+Random Forest,DoS,0.9994,0.9995,0.9995,16085,17.378
+Random Forest,Normal,0.9996,0.9998,0.9997,20527,17.378
+Random Forest,Other-Attack,0.9198,0.8612,0.8895,533,17.378
+Random Forest,Probe,0.9973,0.9984,0.9979,29439,17.378
+Single MLP,DDoS,0.9999,0.9999,0.9999,36583,0.07
+Single MLP,DoS,0.9984,0.9971,0.9977,16085,0.07
+Single MLP,Normal,0.9995,0.9991,0.9993,20527,0.07
+Single MLP,Other-Attack,0.8755,0.8443,0.8596,533,0.07
+Single MLP,Probe,0.997,0.9987,0.9979,29439,0.07
+LA-MoE (Adaptive),DDoS,0.9998,0.9999,0.9998,36583,162.3
+LA-MoE (Adaptive),DoS,0.9865,0.9988,0.9926,16085,162.3
+LA-MoE (Adaptive),Normal,0.9993,0.9955,0.9974,20527,162.3
+LA-MoE (Adaptive),Other-Attack,0.9543,0.5872,0.7271,533,162.3
+LA-MoE (Adaptive),Probe,0.9958,0.9985,0.9971,29439,162.3

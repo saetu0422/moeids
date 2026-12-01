@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA-MoE 실험 결과 대시보드</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+            margin-bottom: 15px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .metric {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .metric-label {
+            color: #666;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .metric-value {
+            color: #667eea;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            font-weight: 600;
+        }
+
+        .good {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .warning {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .bad {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .summary h2 {
+            color: white;
+            border-color: white;
+            margin-bottom: 15px;
+        }
+
+        .summary-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid white;
+        }
+
+        .summary-item-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .summary-item-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 LA-MoE 실험 결과 대시보드</h1>
+        <p class="subtitle">InSDN 데이터셋 | 2026-11-30</p>
+
+        <!-- 요약 -->
+        <div class="summary">
+            <h2>📊 핵심 결과 요약</h2>
+            <div class="summary-items">
+                <div class="summary-item">
+                    <div class="summary-item-label">최고 정확도 모델</div>
+                    <div class="summary-item-value">Decision Tree</div>
+                    <div style="margin-top: 5px; font-size: 0.9em;">F1: 98.16%</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item-label">LA-MoE 성능</div>
+                    <div class="summary-item-value">94.28%</div>
+                    <div style="margin-top: 5px; font-size: 0.9em;">-3.88% (cost 대비)</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item-label">적대적 견고성</div>
+                    <div class="summary-item-value">+38.4%</div>
+                    <div style="margin-top: 5px; font-size: 0.9em;">Single MLP 대비</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item-label">속도 개선</div>
+                    <div class="summary-item-value">41.6%</div>
+                    <div style="margin-top: 5px; font-size: 0.9em;">Full vs Adaptive</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 차트들 -->
+        <div class="grid">
+            <!-- 1. 모델별 F1 비교 -->
+            <div class="card">
+                <h2>📈 모델별 F1-Macro 비교</h2>
+                <div class="chart-container">
+                    <canvas id="modelComparison"></canvas>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Decision Tree</div>
+                        <div class="metric-value good">98.16%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Random Forest</div>
+                        <div class="metric-value">97.73%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Single MLP</div>
+                        <div class="metric-value">97.09%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">LA-MoE</div>
+                        <div class="metric-value warning">94.28%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Latency 비교 -->
+            <div class="card">
+                <h2>⚡ 추론 속도 (Latency)</h2>
+                <div class="chart-container">
+                    <canvas id="latencyChart"></canvas>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">Decision Tree</div>
+                        <div class="metric-value">0.041 ms</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Single MLP</div>
+                        <div class="metric-value">0.070 ms</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">LA-MoE</div>
+                        <div class="metric-value warning">162.3 ms</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Full Ensemble</div>
+                        <div class="metric-value bad">278.0 ms</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 적대적 견고성 -->
+            <div class="card full-width">
+                <h2>🛡️ Adversarial Robustness (FGSM Attack)</h2>
+                <div class="chart-container">
+                    <canvas id="robustnessChart"></canvas>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Attack 강도 (Epsilon)</th>
+                            <th>Single MLP F1</th>
+                            <th>LA-MoE F1</th>
+                            <th>성능 갭</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0.0 (Clean)</td>
+                            <td class="good">0.9709</td>
+                            <td>0.8878</td>
+                            <td>-0.0831</td>
+                        </tr>
+                        <tr>
+                            <td>0.05 (약함)</td>
+                            <td class="bad">0.3736</td>
+                            <td class="good">0.8431</td>
+                            <td class="good">+0.4695 ✓</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td>0.1 (중간)</td>
+                            <td class="bad">0.2556</td>
+                            <td class="good">0.6829</td>
+                            <td class="good">+0.4272 ✓</td>
+                        </tr>
+                        <tr>
+                            <td>0.15 (강함)</td>
+                            <td class="bad">0.2676</td>
+                            <td class="good">0.6115</td>
+                            <td class="good">+0.3438 ✓</td>
+                        </tr>
+                        <tr>
+                            <td>0.2 (매우 강함)</td>
+                            <td class="bad">0.2543</td>
+                            <td class="good">0.5679</td>
+                            <td class="good">+0.3136 ✓</td>
+                        </tr>
+                        <tr>
+                            <td>0.3 (극심)</td>
+                            <td class="bad">0.2367</td>
+                            <td class="good">0.4395</td>
+                            <td class="good">+0.2028 ✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 15px; color: #666; font-size: 0.9em;">
+                    <strong>평균 Degradation:</strong> Single MLP 71.48% vs LA-MoE 33.05%
+                    <span class="good">→ LA-MoE가 38.42% 더 견고</span>
+                </p>
+            </div>
+
+            <!-- 4. 클래스별 성능 -->
+            <div class="card full-width">
+                <h2>📊 클래스별 F1 점수</h2>
+                <div class="chart-container">
+                    <canvas id="classPerformance"></canvas>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>클래스</th>
+                            <th>Decision Tree</th>
+                            <th>Single MLP</th>
+                            <th>LA-MoE</th>
+                            <th>Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>DDoS</strong></td>
+                            <td class="good">99.99%</td>
+                            <td class="good">99.99%</td>
+                            <td class="good">99.98%</td>
+                            <td>36,583</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DoS</strong></td>
+                            <td class="good">99.91%</td>
+                            <td class="good">99.77%</td>
+                            <td class="good">99.26%</td>
+                            <td>16,085</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Normal</strong></td>
+                            <td class="good">99.96%</td>
+                            <td class="good">99.93%</td>
+                            <td class="good">99.74%</td>
+                            <td>20,527</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Probe</strong></td>
+                            <td class="good">99.81%</td>
+                            <td class="good">99.79%</td>
+                            <td class="good">99.71%</td>
+                            <td>29,439</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Other-Attack</strong></td>
+                            <td class="warning">91.14%</td>
+                            <td class="bad">85.96%</td>
+                            <td class="bad">72.71%</td>
+                            <td>533</td>
+                        </tr>
+                        <tr class="highlight">
+                            <td><strong>Macro Average</strong></td>
+                            <td class="good">98.16%</td>
+                            <td>97.09%</td>
+                            <td class="warning">94.28%</td>
+                            <td>102,567</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 5. Gating Network 성능 -->
+            <div class="card">
+                <h2>🎯 Gating Network 정확도</h2>
+                <div class="chart-container">
+                    <canvas id="gatingAccuracy"></canvas>
+                </div>
+                <table style="font-size: 0.85em;">
+                    <thead>
+                        <tr>
+                            <th>클래스</th>
+                            <th>선택 정확도</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DDoS</td>
+                            <td class="good">99.98%</td>
+                        </tr>
+                        <tr>
+                            <td>Probe</td>
+                            <td class="good">99.80%</td>
+                        </tr>
+                        <tr>
+                            <td>Normal</td>
+                            <td class="good">98.60%</td>
+                        </tr>
+                        <tr>
+                            <td>DoS</td>
+                            <td class="good">93.75%</td>
+                        </tr>
+                        <tr>
+                            <td>Other-Attack</td>
+                            <td class="bad">25.33%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 6. 비용-정확도 트레이드오프 -->
+            <div class="card">
+                <h2>⚙️ 비용-정확도 트레이드오프</h2>
+                <div class="chart-container">
+                    <canvas id="tradeoffChart"></canvas>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-label">LA-MoE 평균 k</div>
+                        <div class="metric-value">2.5</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">전문가 감소</div>
+                        <div class="metric-value good">50%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">F1 손실</div>
+                        <div class="metric-value warning">0.2%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">가치 비율</div>
+                        <div class="metric-value good">250:1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🔬 LA-MoE: Load-Adaptive Mixture-of-Experts for DDoS Detection</p>
+            <p>📊 InSDN 데이터셋 | 5-Seed Stratified Split | scikit-learn 1.7.2</p>
+            <p>✅ 성공적으로 완성된 실험 평가</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. 모델 비교
+        const ctx1 = document.getElementById('modelComparison').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Decision Tree', 'Random Forest', 'Single MLP', 'LA-MoE'],
+                datasets: [{
+                    label: 'F1-Macro (%)',
+                    data: [98.16, 97.73, 97.09, 94.28],
+                    backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#dc3545'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { min: 90, max: 100 }
+                }
+            }
+        });
+
+        // 2. Latency 비교 (로그 스케일)
+        const ctx2 = document.getElementById('latencyChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Decision Tree', 'Single MLP', 'LA-MoE', 'Full Ensemble'],
+                datasets: [{
+                    label: 'Latency (ms, log scale)',
+                    data: [0.041, 0.070, 162.3, 278.0],
+                    backgroundColor: ['#28a745', '#ffc107', '#17a2b8', '#dc3545'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { type: 'logarithmic' }
+                }
+            }
+        });
+
+        // 3. Adversarial Robustness
+        const ctx3 = document.getElementById('robustnessChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'line',
+            data: {
+                labels: ['0.0', '0.05', '0.1', '0.15', '0.2', '0.3'],
+                datasets: [
+                    {
+                        label: 'Single MLP',
+                        data: [0.9709, 0.3736, 0.2556, 0.2676, 0.2543, 0.2367],
+                        borderColor: '#dc3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'LA-MoE',
+                        data: [0.8878, 0.8431, 0.6829, 0.6115, 0.5679, 0.4395],
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: { text: 'F1-Score vs Attack Strength' }
+                },
+                scales: {
+                    y: { min: 0, max: 1 }
+                }
+            }
+        });
+
+        // 4. 클래스별 성능
+        const ctx4 = document.getElementById('classPerformance').getContext('2d');
+        new Chart(ctx4, {
+            type: 'bar',
+            data: {
+                labels: ['DDoS', 'DoS', 'Normal', 'Probe', 'Other-Attack'],
+                datasets: [
+                    {
+                        label: 'Decision Tree',
+                        data: [99.99, 99.91, 99.96, 99.81, 91.14],
+                        backgroundColor: '#28a745'
+                    },
+                    {
+                        label: 'Single MLP',
+                        data: [99.99, 99.77, 99.93, 99.79, 85.96],
+                        backgroundColor: '#ffc107'
+                    },
+                    {
+                        label: 'LA-MoE',
+                        data: [99.98, 99.26, 99.74, 99.71, 72.71],
+                        backgroundColor: '#17a2b8'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { min: 70, max: 100 }
+                }
+            }
+        });
+
+        // 5. Gating Accuracy
+        const ctx5 = document.getElementById('gatingAccuracy').getContext('2d');
+        new Chart(ctx5, {
+            type: 'doughnut',
+            data: {
+                labels: ['DDoS (99.98%)', 'Probe (99.80%)', 'Normal (98.60%)', 'DoS (93.75%)', 'Other-Attack (25.33%)'],
+                datasets: [{
+                    data: [99.98, 99.80, 98.60, 93.75, 25.33],
+                    backgroundColor: ['#28a745', '#17a2b8', '#ffc107', '#fd7e14', '#dc3545'],
+                    borderColor: 'white',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 6. 트레이드오프
+        const ctx6 = document.getElementById('tradeoffChart').getContext('2d');
+        new Chart(ctx6, {
+            type: 'bubble',
+            data: {
+                datasets: [
+                    {
+                        label: 'Decision Tree',
+                        data: [{x: 0.041, y: 98.16, r: 10}],
+                        backgroundColor: '#28a745'
+                    },
+                    {
+                        label: 'Single MLP',
+                        data: [{x: 0.070, y: 97.09, r: 10}],
+                        backgroundColor: '#ffc107'
+                    },
+                    {
+                        label: 'LA-MoE',
+                        data: [{x: 162.3, y: 94.28, r: 15}],
+                        backgroundColor: '#17a2b8'
+                    },
+                    {
+                        label: 'Full Ensemble',
+                        data: [{x: 278.0, y: 94.07, r: 12}],
+                        backgroundColor: '#dc3545'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { type: 'logarithmic', title: { display: true, text: 'Latency (ms, log)' } },
+                    y: { title: { display: true, text: 'F1-Macro (%)' }, min: 90, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
