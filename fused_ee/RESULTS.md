@@ -25,6 +25,29 @@ Feature extraction, scaling and the SDN controller are excluded.
 
 † F1 from the earlier run on the same folds; not timed.
 
+## Per-class F1 (%, mean over 5 folds; `f1_results/f1_per_class_summary.csv`)
+The SIMD/early-exit LA-MoE predicts the same class as the reference on every test row, so these values hold for both.
+
+| InSDN | DDoS | DoS | Normal | Other-Attack | Probe |
+|---|---|---|---|---|---|
+| LA-MoE | 99.97 | 99.22 | 99.74 | 70.63 | 99.69 |
+| MoE top-1 | 99.96 | 94.76 | 99.01 | 38.99 | 98.03 |
+| MoE top-2 | 99.97 | 98.53 | 99.50 | 45.99 | 99.67 |
+| MoE top-3 | 99.97 | 99.26 | 99.77 | 70.63 | 99.69 |
+| MoE full | 99.97 | 99.27 | 99.77 | 71.30 | 99.70 |
+| Single MLP | 99.99 | 99.45 | 99.67 | 86.85 | 99.78 |
+| Decision Tree | 99.99 | 99.89 | 99.95 | 90.47 | 99.79 |
+
+| CIC-DDoS2019 | Normal | Reflection | SYN | Volumetric |
+|---|---|---|---|---|
+| LA-MoE | 99.34 | 95.27 | 99.12 | 74.09 |
+| MoE top-1 | 99.14 | 95.17 | 98.08 | 69.94 |
+| MoE top-2 | 99.29 | 95.27 | 99.10 | 74.02 |
+| MoE top-3 | 99.37 | 95.29 | 99.11 | 74.10 |
+| MoE full | 99.38 | 95.29 | 99.12 | 74.11 |
+| Single MLP | 99.63 | 95.52 | 99.28 | 75.81 |
+| Decision Tree | 99.84 | 95.68 | 99.28 | 74.80 |
+
 ## Findings to keep in mind
 - LA-MoE vs SIMD Single MLP (p95): InSDN −19% (10/10 runs faster); CIC-DDoS2019 +0.001 µs, i.e. on par (1/10 runs faster).
 - The same engine applied to fixed top-k gives almost the same latency: top-2 0.177 / 0.199 µs, top-3 0.179 / 0.205 µs
