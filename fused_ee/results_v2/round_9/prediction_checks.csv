@@ -1,0 +1,131 @@
+dataset,fold,model,rows_checked,mismatches
+insdn,0,LA-MoE · base C,7131,0
+insdn,0,Fixed k=2 · base C,7131,0
+insdn,0,Fixed k=3 · base C,7131,0
+insdn,0,Full · base C,7131,0
+insdn,0,Single MLP · base C,7131,0
+insdn,0,Decision Tree · C,7131,0
+insdn,0,LA-MoE · fused SIMD + EE,7131,0
+insdn,0,LA-MoE · fused SIMD + EE (seq),7131,0
+insdn,0,Fixed k=2 · fused SIMD,7131,0
+insdn,0,Fixed k=2 · fused SIMD + EE,7131,0
+insdn,0,Fixed k=3 · fused SIMD,7131,0
+insdn,0,Single MLP · SIMD,7131,0
+insdn,0,Fixed k=3 · fused SIMD + EE (seq),7131,0
+insdn,1,LA-MoE · base C,7125,0
+insdn,1,Fixed k=2 · base C,7125,0
+insdn,1,Fixed k=3 · base C,7125,0
+insdn,1,Full · base C,7125,0
+insdn,1,Single MLP · base C,7125,0
+insdn,1,Decision Tree · C,7125,0
+insdn,1,LA-MoE · fused SIMD + EE,7125,0
+insdn,1,LA-MoE · fused SIMD + EE (seq),7125,0
+insdn,1,Fixed k=2 · fused SIMD,7125,0
+insdn,1,Fixed k=2 · fused SIMD + EE,7125,0
+insdn,1,Fixed k=3 · fused SIMD,7125,0
+insdn,1,Single MLP · SIMD,7125,0
+insdn,1,Fixed k=3 · fused SIMD + EE (seq),7125,0
+insdn,2,LA-MoE · base C,7120,0
+insdn,2,Fixed k=2 · base C,7120,0
+insdn,2,Fixed k=3 · base C,7120,0
+insdn,2,Full · base C,7120,0
+insdn,2,Single MLP · base C,7120,0
+insdn,2,Decision Tree · C,7120,0
+insdn,2,LA-MoE · fused SIMD + EE,7120,0
+insdn,2,LA-MoE · fused SIMD + EE (seq),7120,0
+insdn,2,Fixed k=2 · fused SIMD,7120,0
+insdn,2,Fixed k=2 · fused SIMD + EE,7120,0
+insdn,2,Fixed k=3 · fused SIMD,7120,0
+insdn,2,Single MLP · SIMD,7120,0
+insdn,2,Fixed k=3 · fused SIMD + EE (seq),7120,0
+insdn,3,LA-MoE · base C,7115,0
+insdn,3,Fixed k=2 · base C,7115,0
+insdn,3,Fixed k=3 · base C,7115,0
+insdn,3,Full · base C,7115,0
+insdn,3,Single MLP · base C,7115,0
+insdn,3,Decision Tree · C,7115,0
+insdn,3,LA-MoE · fused SIMD + EE,7115,0
+insdn,3,LA-MoE · fused SIMD + EE (seq),7115,0
+insdn,3,Fixed k=2 · fused SIMD,7115,0
+insdn,3,Fixed k=2 · fused SIMD + EE,7115,0
+insdn,3,Fixed k=3 · fused SIMD,7115,0
+insdn,3,Single MLP · SIMD,7115,0
+insdn,3,Fixed k=3 · fused SIMD + EE (seq),7115,0
+insdn,4,LA-MoE · base C,7152,0
+insdn,4,Fixed k=2 · base C,7152,0
+insdn,4,Fixed k=3 · base C,7152,0
+insdn,4,Full · base C,7152,0
+insdn,4,Single MLP · base C,7152,0
+insdn,4,Decision Tree · C,7152,0
+insdn,4,LA-MoE · fused SIMD + EE,7152,0
+insdn,4,LA-MoE · fused SIMD + EE (seq),7152,0
+insdn,4,Fixed k=2 · fused SIMD,7152,0
+insdn,4,Fixed k=2 · fused SIMD + EE,7152,0
+insdn,4,Fixed k=3 · fused SIMD,7152,0
+insdn,4,Single MLP · SIMD,7152,0
+insdn,4,Fixed k=3 · fused SIMD + EE (seq),7152,0
+cic,0,LA-MoE · base C,7161,0
+cic,0,Fixed k=2 · base C,7161,0
+cic,0,Fixed k=3 · base C,7161,0
+cic,0,Full · base C,7161,0
+cic,0,Single MLP · base C,7161,0
+cic,0,Decision Tree · C,7161,0
+cic,0,LA-MoE · fused SIMD + EE,7161,0
+cic,0,LA-MoE · fused SIMD + EE (seq),7161,0
+cic,0,Fixed k=2 · fused SIMD,7161,0
+cic,0,Fixed k=2 · fused SIMD + EE,7161,0
+cic,0,Fixed k=3 · fused SIMD,7161,0
+cic,0,Single MLP · SIMD,7161,0
+cic,0,Fixed k=3 · fused SIMD + EE (seq),7161,0
+cic,1,LA-MoE · base C,7139,0
+cic,1,Fixed k=2 · base C,7139,0
+cic,1,Fixed k=3 · base C,7139,0
+cic,1,Full · base C,7139,0
+cic,1,Single MLP · base C,7139,0
+cic,1,Decision Tree · C,7139,0
+cic,1,LA-MoE · fused SIMD + EE,7139,0
+cic,1,LA-MoE · fused SIMD + EE (seq),7139,0
+cic,1,Fixed k=2 · fused SIMD,7139,0
+cic,1,Fixed k=2 · fused SIMD + EE,7139,0
+cic,1,Fixed k=3 · fused SIMD,7139,0
+cic,1,Single MLP · SIMD,7139,0
+cic,1,Fixed k=3 · fused SIMD + EE (seq),7139,0
+cic,2,LA-MoE · base C,7136,0
+cic,2,Fixed k=2 · base C,7136,0
+cic,2,Fixed k=3 · base C,7136,0
+cic,2,Full · base C,7136,0
+cic,2,Single MLP · base C,7136,0
+cic,2,Decision Tree · C,7136,0
+cic,2,LA-MoE · fused SIMD + EE,7136,0
+cic,2,LA-MoE · fused SIMD + EE (seq),7136,0
+cic,2,Fixed k=2 · fused SIMD,7136,0
+cic,2,Fixed k=2 · fused SIMD + EE,7136,0
+cic,2,Fixed k=3 · fused SIMD,7136,0
+cic,2,Single MLP · SIMD,7136,0
+cic,2,Fixed k=3 · fused SIMD + EE (seq),7136,0
+cic,3,LA-MoE · base C,7132,0
+cic,3,Fixed k=2 · base C,7132,0
+cic,3,Fixed k=3 · base C,7132,0
+cic,3,Full · base C,7132,0
+cic,3,Single MLP · base C,7132,0
+cic,3,Decision Tree · C,7132,0
+cic,3,LA-MoE · fused SIMD + EE,7132,0
+cic,3,LA-MoE · fused SIMD + EE (seq),7132,0
+cic,3,Fixed k=2 · fused SIMD,7132,0
+cic,3,Fixed k=2 · fused SIMD + EE,7132,0
+cic,3,Fixed k=3 · fused SIMD,7132,0
+cic,3,Single MLP · SIMD,7132,0
+cic,3,Fixed k=3 · fused SIMD + EE (seq),7132,0
+cic,4,LA-MoE · base C,7144,0
+cic,4,Fixed k=2 · base C,7144,0
+cic,4,Fixed k=3 · base C,7144,0
+cic,4,Full · base C,7144,0
+cic,4,Single MLP · base C,7144,0
+cic,4,Decision Tree · C,7144,0
+cic,4,LA-MoE · fused SIMD + EE,7144,0
+cic,4,LA-MoE · fused SIMD + EE (seq),7144,0
+cic,4,Fixed k=2 · fused SIMD,7144,0
+cic,4,Fixed k=2 · fused SIMD + EE,7144,0
+cic,4,Fixed k=3 · fused SIMD,7144,0
+cic,4,Single MLP · SIMD,7144,0
+cic,4,Fixed k=3 · fused SIMD + EE (seq),7144,0

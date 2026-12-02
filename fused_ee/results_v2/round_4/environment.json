@@ -1,0 +1,34 @@
+{
+  "round": 4,
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "cpu_affinity": [
+    8
+  ],
+  "tsc_hz": 2419111557.2361717,
+  "compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "flags": {
+    "base": [
+      "-O3",
+      "-std=c11",
+      "-ffp-contract=off",
+      "-shared",
+      "-fPIC"
+    ],
+    "simd": [
+      "-O3",
+      "-std=c11",
+      "-mavx2",
+      "-mfma",
+      "-shared",
+      "-fPIC"
+    ],
+    "harness": [
+      "-O2",
+      "-std=gnu11",
+      "-shared",
+      "-fPIC"
+    ]
+  },
+  "repeats": 3
+}

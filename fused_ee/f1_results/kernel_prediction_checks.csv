@@ -1,0 +1,201 @@
+dataset,fold,kernel,rows,mismatches
+insdn,0,LA-MoE · base C,72027,0
+insdn,0,Fixed k=2 · base C,72027,0
+insdn,0,Fixed k=3 · base C,72027,0
+insdn,0,Full · base C,72027,0
+insdn,0,Single MLP · base C,72027,0
+insdn,0,Decision Tree · C,72027,0
+insdn,0,LA-MoE · fused SIMD,72027,0
+insdn,0,LA-MoE · fused SIMD + EE,72027,0
+insdn,0,LA-MoE · fused SIMD + EE (seq),72027,0
+insdn,0,Fixed k=2 · fused SIMD,72027,0
+insdn,0,Fixed k=2 · fused SIMD + EE,72027,0
+insdn,0,Fixed k=3 · fused SIMD,72027,0
+insdn,0,Single MLP · SIMD,72027,0
+insdn,0,LA-MoE · spec fused,72027,0
+insdn,0,LA-MoE · spec prefetch,72027,0
+insdn,0,Fixed k=2 · spec fused,72027,0
+insdn,0,Fixed k=2 · spec prefetch,72027,0
+insdn,0,Single MLP · SIMD + prefetch,72027,0
+insdn,0,LA-MoE · fused SIMD + EE (no flush),72027,0
+insdn,0,Single MLP · SIMD (no flush),72027,0
+insdn,1,LA-MoE · base C,67967,0
+insdn,1,Fixed k=2 · base C,67967,0
+insdn,1,Fixed k=3 · base C,67967,0
+insdn,1,Full · base C,67967,0
+insdn,1,Single MLP · base C,67967,0
+insdn,1,Decision Tree · C,67967,0
+insdn,1,LA-MoE · fused SIMD,67967,0
+insdn,1,LA-MoE · fused SIMD + EE,67967,0
+insdn,1,LA-MoE · fused SIMD + EE (seq),67967,0
+insdn,1,Fixed k=2 · fused SIMD,67967,0
+insdn,1,Fixed k=2 · fused SIMD + EE,67967,0
+insdn,1,Fixed k=3 · fused SIMD,67967,0
+insdn,1,Single MLP · SIMD,67967,0
+insdn,1,LA-MoE · spec fused,67967,0
+insdn,1,LA-MoE · spec prefetch,67967,0
+insdn,1,Fixed k=2 · spec fused,67967,0
+insdn,1,Fixed k=2 · spec prefetch,67967,0
+insdn,1,Single MLP · SIMD + prefetch,67967,0
+insdn,1,LA-MoE · fused SIMD + EE (no flush),67967,0
+insdn,1,Single MLP · SIMD (no flush),67967,0
+insdn,2,LA-MoE · base C,67965,0
+insdn,2,Fixed k=2 · base C,67965,0
+insdn,2,Fixed k=3 · base C,67965,0
+insdn,2,Full · base C,67965,0
+insdn,2,Single MLP · base C,67965,0
+insdn,2,Decision Tree · C,67965,0
+insdn,2,LA-MoE · fused SIMD,67965,0
+insdn,2,LA-MoE · fused SIMD + EE,67965,0
+insdn,2,LA-MoE · fused SIMD + EE (seq),67965,0
+insdn,2,Fixed k=2 · fused SIMD,67965,0
+insdn,2,Fixed k=2 · fused SIMD + EE,67965,0
+insdn,2,Fixed k=3 · fused SIMD,67965,0
+insdn,2,Single MLP · SIMD,67965,0
+insdn,2,LA-MoE · spec fused,67965,0
+insdn,2,LA-MoE · spec prefetch,67965,0
+insdn,2,Fixed k=2 · spec fused,67965,0
+insdn,2,Fixed k=2 · spec prefetch,67965,0
+insdn,2,Single MLP · SIMD + prefetch,67965,0
+insdn,2,LA-MoE · fused SIMD + EE (no flush),67965,0
+insdn,2,Single MLP · SIMD (no flush),67965,0
+insdn,3,LA-MoE · base C,67965,0
+insdn,3,Fixed k=2 · base C,67965,0
+insdn,3,Fixed k=3 · base C,67965,0
+insdn,3,Full · base C,67965,0
+insdn,3,Single MLP · base C,67965,0
+insdn,3,Decision Tree · C,67965,0
+insdn,3,LA-MoE · fused SIMD,67965,0
+insdn,3,LA-MoE · fused SIMD + EE,67965,0
+insdn,3,LA-MoE · fused SIMD + EE (seq),67965,0
+insdn,3,Fixed k=2 · fused SIMD,67965,0
+insdn,3,Fixed k=2 · fused SIMD + EE,67965,0
+insdn,3,Fixed k=3 · fused SIMD,67965,0
+insdn,3,Single MLP · SIMD,67965,0
+insdn,3,LA-MoE · spec fused,67965,0
+insdn,3,LA-MoE · spec prefetch,67965,0
+insdn,3,Fixed k=2 · spec fused,67965,0
+insdn,3,Fixed k=2 · spec prefetch,67965,0
+insdn,3,Single MLP · SIMD + prefetch,67965,0
+insdn,3,LA-MoE · fused SIMD + EE (no flush),67965,0
+insdn,3,Single MLP · SIMD (no flush),67965,0
+insdn,4,LA-MoE · base C,67965,0
+insdn,4,Fixed k=2 · base C,67965,0
+insdn,4,Fixed k=3 · base C,67965,0
+insdn,4,Full · base C,67965,0
+insdn,4,Single MLP · base C,67965,0
+insdn,4,Decision Tree · C,67965,0
+insdn,4,LA-MoE · fused SIMD,67965,0
+insdn,4,LA-MoE · fused SIMD + EE,67965,0
+insdn,4,LA-MoE · fused SIMD + EE (seq),67965,0
+insdn,4,Fixed k=2 · fused SIMD,67965,0
+insdn,4,Fixed k=2 · fused SIMD + EE,67965,0
+insdn,4,Fixed k=3 · fused SIMD,67965,0
+insdn,4,Single MLP · SIMD,67965,0
+insdn,4,LA-MoE · spec fused,67965,0
+insdn,4,LA-MoE · spec prefetch,67965,0
+insdn,4,Fixed k=2 · spec fused,67965,0
+insdn,4,Fixed k=2 · spec prefetch,67965,0
+insdn,4,Single MLP · SIMD + prefetch,67965,0
+insdn,4,LA-MoE · fused SIMD + EE (no flush),67965,0
+insdn,4,Single MLP · SIMD (no flush),67965,0
+cic,0,LA-MoE · base C,86275,0
+cic,0,Fixed k=2 · base C,86275,0
+cic,0,Fixed k=3 · base C,86275,0
+cic,0,Full · base C,86275,0
+cic,0,Single MLP · base C,86275,0
+cic,0,Decision Tree · C,86275,0
+cic,0,LA-MoE · fused SIMD,86275,0
+cic,0,LA-MoE · fused SIMD + EE,86275,0
+cic,0,LA-MoE · fused SIMD + EE (seq),86275,0
+cic,0,Fixed k=2 · fused SIMD,86275,0
+cic,0,Fixed k=2 · fused SIMD + EE,86275,0
+cic,0,Fixed k=3 · fused SIMD,86275,0
+cic,0,Single MLP · SIMD,86275,0
+cic,0,LA-MoE · spec fused,86275,0
+cic,0,LA-MoE · spec prefetch,86275,0
+cic,0,Fixed k=2 · spec fused,86275,0
+cic,0,Fixed k=2 · spec prefetch,86275,0
+cic,0,Single MLP · SIMD + prefetch,86275,0
+cic,0,LA-MoE · fused SIMD + EE (no flush),86275,0
+cic,0,Single MLP · SIMD (no flush),86275,0
+cic,1,LA-MoE · base C,86274,0
+cic,1,Fixed k=2 · base C,86274,0
+cic,1,Fixed k=3 · base C,86274,0
+cic,1,Full · base C,86274,0
+cic,1,Single MLP · base C,86274,0
+cic,1,Decision Tree · C,86274,0
+cic,1,LA-MoE · fused SIMD,86274,0
+cic,1,LA-MoE · fused SIMD + EE,86274,0
+cic,1,LA-MoE · fused SIMD + EE (seq),86274,0
+cic,1,Fixed k=2 · fused SIMD,86274,0
+cic,1,Fixed k=2 · fused SIMD + EE,86274,0
+cic,1,Fixed k=3 · fused SIMD,86274,0
+cic,1,Single MLP · SIMD,86274,0
+cic,1,LA-MoE · spec fused,86274,0
+cic,1,LA-MoE · spec prefetch,86274,0
+cic,1,Fixed k=2 · spec fused,86274,0
+cic,1,Fixed k=2 · spec prefetch,86274,0
+cic,1,Single MLP · SIMD + prefetch,86274,0
+cic,1,LA-MoE · fused SIMD + EE (no flush),86274,0
+cic,1,Single MLP · SIMD (no flush),86274,0
+cic,2,LA-MoE · base C,86274,0
+cic,2,Fixed k=2 · base C,86274,0
+cic,2,Fixed k=3 · base C,86274,0
+cic,2,Full · base C,86274,0
+cic,2,Single MLP · base C,86274,0
+cic,2,Decision Tree · C,86274,0
+cic,2,LA-MoE · fused SIMD,86274,0
+cic,2,LA-MoE · fused SIMD + EE,86274,0
+cic,2,LA-MoE · fused SIMD + EE (seq),86274,0
+cic,2,Fixed k=2 · fused SIMD,86274,0
+cic,2,Fixed k=2 · fused SIMD + EE,86274,0
+cic,2,Fixed k=3 · fused SIMD,86274,0
+cic,2,Single MLP · SIMD,86274,0
+cic,2,LA-MoE · spec fused,86274,0
+cic,2,LA-MoE · spec prefetch,86274,0
+cic,2,Fixed k=2 · spec fused,86274,0
+cic,2,Fixed k=2 · spec prefetch,86274,0
+cic,2,Single MLP · SIMD + prefetch,86274,0
+cic,2,LA-MoE · fused SIMD + EE (no flush),86274,0
+cic,2,Single MLP · SIMD (no flush),86274,0
+cic,3,LA-MoE · base C,86274,0
+cic,3,Fixed k=2 · base C,86274,0
+cic,3,Fixed k=3 · base C,86274,0
+cic,3,Full · base C,86274,0
+cic,3,Single MLP · base C,86274,0
+cic,3,Decision Tree · C,86274,0
+cic,3,LA-MoE · fused SIMD,86274,0
+cic,3,LA-MoE · fused SIMD + EE,86274,0
+cic,3,LA-MoE · fused SIMD + EE (seq),86274,0
+cic,3,Fixed k=2 · fused SIMD,86274,0
+cic,3,Fixed k=2 · fused SIMD + EE,86274,0
+cic,3,Fixed k=3 · fused SIMD,86274,0
+cic,3,Single MLP · SIMD,86274,0
+cic,3,LA-MoE · spec fused,86274,0
+cic,3,LA-MoE · spec prefetch,86274,0
+cic,3,Fixed k=2 · spec fused,86274,0
+cic,3,Fixed k=2 · spec prefetch,86274,0
+cic,3,Single MLP · SIMD + prefetch,86274,0
+cic,3,LA-MoE · fused SIMD + EE (no flush),86274,0
+cic,3,Single MLP · SIMD (no flush),86274,0
+cic,4,LA-MoE · base C,86274,0
+cic,4,Fixed k=2 · base C,86274,0
+cic,4,Fixed k=3 · base C,86274,0
+cic,4,Full · base C,86274,0
+cic,4,Single MLP · base C,86274,0
+cic,4,Decision Tree · C,86274,0
+cic,4,LA-MoE · fused SIMD,86274,0
+cic,4,LA-MoE · fused SIMD + EE,86274,0
+cic,4,LA-MoE · fused SIMD + EE (seq),86274,0
+cic,4,Fixed k=2 · fused SIMD,86274,0
+cic,4,Fixed k=2 · fused SIMD + EE,86274,0
+cic,4,Fixed k=3 · fused SIMD,86274,0
+cic,4,Single MLP · SIMD,86274,0
+cic,4,LA-MoE · spec fused,86274,0
+cic,4,LA-MoE · spec prefetch,86274,0
+cic,4,Fixed k=2 · spec fused,86274,0
+cic,4,Fixed k=2 · spec prefetch,86274,0
+cic,4,Single MLP · SIMD + prefetch,86274,0
+cic,4,LA-MoE · fused SIMD + EE (no flush),86274,0
+cic,4,Single MLP · SIMD (no flush),86274,0

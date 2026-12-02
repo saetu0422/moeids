@@ -1,0 +1,29 @@
+\begin{table}[t]
+\caption{Detection performance and single-flow CPU latency (grouped 5-fold follow-up)}
+\label{tab:detection}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ll cc cc}
+\toprule
+ & & \multicolumn{2}{c}{InSDN} & \multicolumn{2}{c}{CIC-DDoS2019} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & Impl. & F1-macro & p95 ($\mu$s) & F1-macro & p95 ($\mu$s) \\
+\midrule
+Decision Tree & C & 0.980$\pm$0.003 & 0.097 & 0.924$\pm$0.001 & 0.139 \\
+Random Forest$^\dagger$ & -- & 0.979$\pm$0.005 & -- & 0.925$\pm$0.001 & -- \\
+Single MLP & C (AVX2) & 0.971$\pm$0.006 & 0.220 & 0.926$\pm$0.002 & 0.205 \\
+MoE (top-2) & C & 0.887$\pm$0.007 & 1.237 & 0.919$\pm$0.003 & 0.933 \\
+MoE (top-3) & C & 0.939$\pm$0.004 & 1.482 & 0.920$\pm$0.003 & 1.155 \\
+MoE (full) & C & 0.940$\pm$0.006 & 1.921 & 0.920$\pm$0.003 & 1.384 \\
+LA-MoE & Proposed$^\ddagger$ & 0.939$\pm$0.004 & 0.178 & 0.920$\pm$0.003 & 0.206 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\footnotesize
+F1-macro: mean$\pm$std over five grouped held-out folds (full test folds). p95: one pre-scaled flow to a predicted class,
+one pinned core of an Intel Core i9-14900HX, per-fold p95 over 3{,}600 calls averaged over five folds and ten runs;
+feature extraction, scaling and the SDN controller are excluded.
+$^\dagger$F1 from an earlier run on the same folds; not timed.
+$^\ddagger$LA-MoE inference: AVX2/FMA fused kernels with exact early exit (remaining experts are skipped once they cannot change the predicted class); predictions are identical to the reference LA-MoE on every test row. Fixed top-$k$ baselines use plain C.}
+\end{table}
