@@ -1,0 +1,57 @@
+% ---- IV-A Setup: append after the existing 70/30 description ----
+\textit{Follow-up protocol.} To report detection accuracy and single-flow
+latency on identical data, we additionally evaluate the trained models with
+grouped 5-fold cross-validation: flows with identical 77-feature vectors form
+one group (184{,}607 groups among 343{,}889 InSDN flows; 418{,}116 among
+431{,}371 CIC-DDoS2019 flows) and are always assigned to the same fold, so no
+test feature vector occurs in training or validation, and every flow is tested
+exactly once. Table~\ref{tab:detection}
+reports this follow-up protocol; Tables~III and~IV retain the stratified 70/30
+splits described above, so absolute F1 values differ slightly between the two
+protocols.
+
+% ---- IV-B Detection Performance ----
+\subsection{Detection Performance}
+Table~\ref{tab:detection} compares LA-MoE with tree-based, neural, and
+fixed top-$k$ MoE baselines. Decision Tree attains the highest macro-F1 on
+InSDN (0.980) and Single MLP on CIC-DDoS2019 (0.926); LA-MoE does not
+outperform these baselines (0.939 and 0.920). Within the MoE family, LA-MoE
+matches top-3 and full execution on both datasets while exceeding top-2 by
+0.052 on InSDN. The remaining gap to the strongest baselines is concentrated
+in minority classes: on InSDN, LA-MoE reaches 70.6\% F1 on Other-Attack versus
+86.9\% for Single MLP and 90.5\% for Decision Tree, while all other InSDN
+classes exceed 99\%; on CIC-DDoS2019 the weakest class is Volumetric (74.1\%
+versus 75.8\% and 74.8\%). Our focus is therefore the trade-off between
+detection performance and inference cost rather than the highest
+classification score.
+
+% ---- IV-C Single-Flow Inference Latency ----
+\subsection{Single-Flow Inference Latency}
+We implement LA-MoE inference in C with AVX2/FMA kernels and an exact early
+exit. After the gate ranks the experts and the packet rate selects $k$, experts
+are evaluated in gate order; because each expert output is a sigmoid bounded
+by one, evaluation stops as soon as the best weighted score exceeds the gate
+weight of the next expert, since no remaining expert can then change the
+predicted class. The first expert alone settles 98.4\% of flows on InSDN and
+92.7\% on CIC-DDoS2019. Subnormal weights ($|w| < 2^{-126}$) are set to zero
+in every vectorized model, which avoids slow floating-point assists without
+changing any prediction. On every row of the five test folds, the optimized
+LA-MoE returns the same class as the reference implementation, so the F1
+values in Table~\ref{tab:detection} apply unchanged.
+
+Latency is measured from one pre-scaled flow to its predicted class on a single
+pinned core of an Intel Core i9-14900HX; feature extraction, scaling, and the
+SDN controller are excluded. For each fold we take the 95th percentile over
+3{,}600 calls (1{,}200 held-out flows, three repeats, model order shuffled per
+flow) and average over five folds and ten independent runs. The optimized
+LA-MoE reaches a p95 of 0.178\,$\mu$s on InSDN and 0.206\,$\mu$s on
+CIC-DDoS2019, compared with 1.455\,$\mu$s and 1.112\,$\mu$s for the reference C
+implementation of the same model. It is 19\% faster than a vectorized Single
+MLP on InSDN (0.220\,$\mu$s) and on par on CIC-DDoS2019 (0.205\,$\mu$s), and
+faster than the fixed top-$k$ and full MoE baselines in plain C. Decision Tree
+remains the fastest model (0.097 and 0.139\,$\mu$s). The early exit is not
+specific to load-adaptive routing: applied to fixed top-2 and top-3, the same
+engine yields 0.177--0.205\,$\mu$s. The latency gain is thus attributable to
+the inference engine, while load-adaptive routing provides top-3 accuracy,
+which top-2 does not reach on InSDN. These are CPU microbenchmarks of model
+inference only, not end-to-end controller latency.
